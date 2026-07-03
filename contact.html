@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Ember &amp; Oak Grill and Butchery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Ember <span class="gold">&amp;</span> Oak <span class="red">·</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ================= PAGE HEADER ================= -->
+  <header class="page-header">
+    <h1>Contact <span style="color:#C0392B;">Us</span></h1>
+    <p class="tagline">Karibu — reserve a table or order your cut.</p>
+  </header>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section class="contact-wrap">
+
+    <!-- ---------- Styled contact form (no backend) ---------- -->
+    <form class="contact-form" id="contact-form" action="#" method="get">
+      <h3>Send Us a Message</h3>
+
+      <!-- Full Name -->
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="e.g. Wanjiku Kamau" required>
+
+      <!-- Email Address -->
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+      <!-- Gender radio buttons -->
+      <label>Gender</label>
+      <div class="radio-row">
+        <label><input type="radio" name="gender" value="male"> Male</label>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+        <label><input type="radio" name="gender" value="other"> Other</label>
+      </div>
+
+      <!-- Message -->
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Booking, catering, or a special cut request..."></textarea>
+
+      <!-- Submit button styled in red/gold -->
+      <button type="submit" class="btn btn-gold">Send Message</button>
+    </form>
+
+    <!-- ---------- Address, phone & map ---------- -->
+    <div class="contact-info">
+      <h2>Find Us</h2>
+
+      <h3>📍 Address</h3>
+      <p>Ember &amp; Oak Grill and Butchery</p>
+      <p>Wood Avenue, Kilimani</p>
+      <p>Nairobi, Kenya</p>
+
+      <h3>📞 Phone</h3>
+      <p>+254 712 345 678</p>
+      <p>+254 733 987 654</p>
+
+      <h3>🕒 Hours</h3>
+      <p>Mon – Sun: 11:00 AM – 11:00 PM</p>
+      <p>Butchery counter opens 8:00 AM daily</p>
+
+      <!-- Hyperlink to Google Maps -->
+      <p style="margin-top:1rem;">
+        <a href="https://www.google.com/maps/search/Kilimani+Nairobi+Kenya" target="_blank" rel="noopener">
+          → Open in Google Maps
+        </a>
+      </p>
+
+      <!-- Google Maps embed (Kilimani, Nairobi) -->
+      <iframe class="map-embed"
+        src="https://www.google.com/maps?q=Kilimani,+Nairobi,+Kenya&output=embed"
+        loading="lazy"
+        title="Map to Ember & Oak, Kilimani, Nairobi"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <p class="copy">&copy; 2026 Ember &amp; Oak Grill and Butchery. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

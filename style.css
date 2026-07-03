@@ -1,0 +1,642 @@
+/* ============================================================
+   EMBER & OAK GRILL AND BUTCHERY — Shared Stylesheet
+   Nairobi, Kenya · Grill House & Butchery
+   Palette:
+     Background  : #1A1410 (charcoal brown)
+     Gold accent : #D4A017
+     Red accent  : #C0392B
+     Cream text  : #F5F0E1
+     Dark text   : #221A14
+   ============================================================ */
+
+/* ---------- Google Fonts are loaded in each HTML <head> ---------- */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg: #1A1410;
+  --bg-warm: #241A12;
+  --gold: #D4A017;
+  --red: #C0392B;
+  --cream: #F5F0E1;
+  --dark: #221A14;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Lato', 'Open Sans', Arial, sans-serif;
+}
+
+/* ---------- Reset & Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--cream);
+  /* Near-black charcoal brown with a subtle warm gradient */
+  background: linear-gradient(180deg, #1A1410 0%, #241A12 55%, #1A1410 100%);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--red);
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+h1 {
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 1.15;
+}
+
+h2 {
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Italic serif taglines / subheadings */
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--cream);
+  opacity: 0.9;
+}
+
+/* Small gold divider line under headings */
+.divider {
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--red));
+  border: none;
+  margin: 1rem auto 2rem;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   NAVIGATION — identical, sticky on all pages
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: rgba(26, 20, 16, 0.97);
+  border-bottom: 1px solid rgba(212, 160, 23, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+/* Logo / wordmark on the left */
+.logo {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.logo .gold { color: var(--gold); }
+.logo .red  { color: var(--red); }
+
+/* Menu links on the right — uppercase small-caps style */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--cream);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-variant: small-caps;
+  letter-spacing: 3px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Gold underline on hover + active page */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* Hamburger button — hidden on desktop, shown below 768px */
+.hamburger {
+  display: none;
+  background: none;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  color: var(--gold);
+  font-size: 1.4rem;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+}
+
+/* ============================================================
+   HERO (Home page)
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 5%;
+  background:
+    linear-gradient(rgba(26, 20, 16, 0.72), rgba(26, 20, 16, 0.88)),
+    url('images/hero-nyama-choma.png') center/cover no-repeat;
+}
+
+/* Split-colour wordmark styling */
+.hero h1 .gold { color: var(--gold); }
+.hero h1 .red  { color: var(--red); }
+.hero h1 .cream { color: var(--cream); }
+
+/* NOW OPEN red pill badge */
+.badge {
+  display: inline-block;
+  background: var(--red);
+  color: var(--cream);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 0.45rem 1.4rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 18px rgba(192, 57, 43, 0.6);
+}
+
+.hero .tagline {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.5rem;
+}
+
+.hero .location {
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.hero p.welcome {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  opacity: 0.92;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+  padding: 0.9rem 2.4rem;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--dark);
+}
+
+.btn-gold:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* ============================================================
+   GENERAL SECTIONS
+   ============================================================ */
+.section {
+  padding: 4.5rem 8%;
+  text-align: center;
+}
+
+.section p {
+  max-width: 760px;
+  margin: 0 auto 1.2rem;
+}
+
+/* Light (cream) section variant — dark text */
+.section-light {
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.section-light h2 { color: var(--red); }
+.section-light .tagline { color: var(--dark); }
+
+/* Page header banner for inner pages */
+.page-header {
+  padding: 4rem 5% 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(212, 160, 23, 0.08), transparent);
+  border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+}
+
+/* ---------- Home highlights strip ---------- */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  padding: 3.5rem 8%;
+}
+
+.highlight-card {
+  background: rgba(245, 240, 225, 0.04);
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.highlight-card .icon {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 3.5rem 8%;
+}
+
+.about-grid img {
+  border-radius: 8px;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.about-text {
+  text-align: left;
+}
+
+.about-text h2 {
+  text-align: left;
+}
+
+/* Mission block */
+.mission {
+  background: rgba(192, 57, 43, 0.09);
+  border-left: 4px solid var(--red);
+  border-radius: 0 8px 8px 0;
+  padding: 2rem 2.5rem;
+  margin: 2rem 8%;
+  text-align: left;
+}
+
+/* Chef card */
+.chef-card {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 5%;
+  text-align: left;
+}
+
+.chef-card img {
+  width: 260px;
+  border-radius: 8px;
+  border: 2px solid var(--gold);
+}
+
+/* ============================================================
+   SERVICES PAGE
+   ============================================================ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  padding: 3.5rem 8% 5rem;
+}
+
+.service-card {
+  background: rgba(245, 240, 225, 0.04);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-top: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 2.4rem 1.8rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Alternate cards get a red top border for rhythm */
+.service-card:nth-child(even) {
+  border-top-color: var(--red);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.service-card .icon {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+/* ============================================================
+   GALLERY PAGE
+   ============================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 3rem 8% 5rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  transition: border-color 0.35s ease;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+/* Hover: slight zoom + gold border */
+.gallery-item:hover {
+  border-color: var(--gold);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+/* Caption overlay at the bottom of each image */
+.gallery-item .caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(transparent, rgba(26, 20, 16, 0.92));
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--cream);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: 3rem 8% 5rem;
+  align-items: start;
+}
+
+.contact-form {
+  background: rgba(245, 240, 225, 0.04);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 8px;
+  padding: 2.5rem;
+  text-align: left;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin: 1.2rem 0 0.4rem;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: rgba(26, 20, 16, 0.8);
+  border: 1px solid rgba(245, 240, 225, 0.25);
+  border-radius: 4px;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* Gender radio row */
+.radio-row {
+  display: flex;
+  gap: 1.6rem;
+  align-items: center;
+  margin-top: 0.3rem;
+}
+
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--cream);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.radio-row input[type="radio"] {
+  accent-color: var(--red);
+  width: 16px;
+  height: 16px;
+}
+
+.contact-form .btn {
+  margin-top: 1.8rem;
+  width: 100%;
+}
+
+/* Contact details column */
+.contact-info {
+  text-align: left;
+}
+
+.contact-info h3 { margin-top: 1.4rem; }
+
+.contact-info p { margin-bottom: 0.4rem; }
+
+.map-embed {
+  width: 100%;
+  height: 300px;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 8px;
+  margin-top: 1.5rem;
+}
+
+/* ============================================================
+   FOOTER — identical on all pages
+   ============================================================ */
+footer {
+  background: #14100C;
+  border-top: 1px solid rgba(212, 160, 23, 0.3);
+  text-align: center;
+  padding: 2.2rem 5%;
+  font-size: 0.85rem;
+}
+
+footer .footer-links {
+  margin-bottom: 0.8rem;
+}
+
+footer .footer-links a {
+  margin: 0 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+footer .copy {
+  opacity: 0.7;
+}
+
+/* ============================================================
+   RESPONSIVE — tablets & phones
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Show hamburger, collapse nav into a vertical menu */
+  .hamburger {
+    display: block;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    display: none;              /* hidden until hamburger is tapped */
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+    margin-top: 1rem;
+    border-top: 1px solid rgba(212, 160, 23, 0.25);
+  }
+
+  .nav-links.open {
+    display: flex;              /* toggled by script.js */
+  }
+
+  .nav-links li {
+    text-align: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(245, 240, 225, 0.08);
+  }
+
+  /* Stack two-column layouts */
+  .about-grid,
+  .contact-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .chef-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text,
+  .about-text h2 {
+    text-align: center;
+  }
+
+  .section {
+    padding: 3rem 6%;
+  }
+
+  .hero {
+    min-height: 75vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-item img {
+    height: 220px;
+  }
+
+  .radio-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+}
